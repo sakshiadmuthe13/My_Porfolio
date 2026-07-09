@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  @apply font-body bg-paper text-ink transition-colors duration-300;
+}
+
+html.dark body {
+  @apply bg-ink text-paper;
+}
+
+::selection {
+  background-color: #2DD4A7;
+  color: #0B1220;
+}
+
+/* Visible keyboard focus for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2DD4A7;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2DD4A7;
+  border-radius: 8px;
+}
+
+.section-eyebrow {
+  @apply font-mono text-xs tracking-[0.25em] uppercase text-teal-dark dark:text-teal;
+}
+
+.section-title {
+  @apply font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink dark:text-paper;
+}
+
+.card-surface {
+  @apply bg-white dark:bg-ink-soft border border-paper-line dark:border-ink-line rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:shadow-none;
+}
+
+.chip {
+  @apply font-mono text-xs px-2.5 py-1 rounded-md bg-paper-soft dark:bg-ink text-slate-text dark:text-paper/70 border border-paper-line dark:border-ink-line;
+}
